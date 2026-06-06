@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RE10 - L'Exploration</title>
+    <style>
+        body { 
+            background-color: #050505; 
+            color: #d1d1d1; 
+            font-family: 'Courier New', Courier, monospace; 
+            padding: 40px; 
+            text-align: center; 
+        }
+        .game-box { 
+            max-width: 600px; 
+            margin: 0 auto; 
+            background-color: #111; 
+            padding: 30px; 
+            border: 1px solid #444; 
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
+        }
+        h1 { 
+            color: #8b0000; 
+        }
+        .status-bar { 
+            display: flex; 
+            justify-content: space-between; 
+            background: #222; 
+            padding: 10px; 
+            margin-bottom: 20px; 
+            border: 1px solid #555; 
+            font-size: 0.9rem; 
+        }
+        .health-fine { 
+            color: #00ff00; 
+            font-weight: bold; 
+        }
+        .options { 
+            margin-top: 30px; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 15px; 
+            align-items: center; 
+        }
+        .choice-btn { 
+            background-color: #222; 
+            color: #fff; 
+            border: 1px solid #555; 
+            padding: 12px 25px; 
+            text-decoration: none; 
+            width: 80%; 
+            font-weight: bold; 
+            transition: 0.2s; 
+        }
+        .choice-btn:hover { 
+            background-color: #8b0000; 
+            border-color: red; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-box">
+        <div class="status-bar">
+            <div>SANTÉ : <span class="health-fine">ATTENTION (OK)</span></div>
+            <div>INVENTAIRE : Pistolet (9 Balles)</div>
+        </div>
+
+        <h1>EXPLORATION : Les Galeries Sombres</h1>
+        <hr style="border-color: #333;">
+        
+        <p>
+            Vous allumez votre lampe torche et progressez lentement sous la roche. Les parois du tunnel sont recouvertes d'une étrange matière noire et gluante qui semble pulser légèrement... comme si le volcan était vivant.
+        </p>
+        
+        <p>
+            Au bout de quelques minutes de marche, le tunnel se sépare en deux. Sur la gauche, vous entendez un bruit d'eau qui coule. Sur la droite, une lueur verte artificielle clignote au sol à travers la brume.
+        </p>
+        
+        <div class="options">
+            <a href="fouiller_lueur.html" class="choice-btn">S'approcher de la lueur verte</a>
+            
+            <a href="souterrains.html" class="choice-btn">Suivre le bruit de l'eau (Avancer discrètement)</a>
+        </div>
+    </div>
+
+</body>
+</html>

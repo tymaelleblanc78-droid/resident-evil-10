@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RE10 - Objet Trouvé</title>
+    <style>
+        body { background-color: #050505; color: #d1d1d1; font-family: 'Courier New', Courier, monospace; padding: 40px; text-align: center; }
+        .game-box { max-width: 600px; margin: 0 auto; background-color: #111; padding: 30px; border: 1px solid #444; }
+        h1 { color: #00ff00; } /* Vert pour la découverte */
+        .status-bar { display: flex; justify-content: space-between; background: #222; padding: 10px; margin-bottom: 20px; border: 1px solid #555; font-size: 0.9rem; }
+        .health-fine { color: #00ff00; font-weight: bold; }
+        .options { margin-top: 30px; display: flex; flex-direction: column; gap: 15px; align-items: center; }
+        .choice-btn { background-color: #222; color: #fff; border: 1px solid #555; padding: 12px 25px; text-decoration: none; width: 80%; font-weight: bold; transition: 0.2s; }
+        .choice-btn:hover { background-color: #8b0000; border-color: red; }
+    </style>
+</head>
+<body>
+
+    <div class="game-box">
+        <div class="status-bar">
+            <div>SANTÉ : <span class="health-fine">ATTENTION (OK)</span></div>
+            <div>INVENTAIRE : Pistolet (9 Balles), **Herbe Verte**</div>
+        </div>
+
+        <h1>OBJET TROUVÉ</h1>
+        <hr style="border-color: #333;">
+        
+        <p>
+            Vous vous accroupissez et balayez les cendres. C'est une **Herbe Verte** intacte, poussant miraculeusement dans ce milieu hostile ! Vous la rangez précieusement dans votre sacoche de la BSAA.
+        </p>
+        
+        <p>
+            Soudain, un grondement sourd fait trembler le plafond. Des pierres tombent derrière vous, bloquant le chemin du retour. Vous n'avez pas le choix : il faut continuer vers la zone humide.
+        </p>
+        
+        <div class="options">
+            <a href="souterrains.html" class="choice-btn">Avancer dans l'obscurité</a>
+        </div>
+    </div>
+
+</body>
+</html>

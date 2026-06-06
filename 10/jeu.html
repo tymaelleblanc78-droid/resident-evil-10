@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resident Evil 10 - Chapitre 1</title>
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #d1d1d1;
+            font-family: 'Courier New', Courier, monospace;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .game-box {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #141414;
+            padding: 30px;
+            border: 1px solid #333;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.7);
+        }
+
+        h1 {
+            color: #8b0000;
+        }
+
+        p {
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        .options {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column; /* Aligne les boutons l'un sous l'autre pour éviter les bugs de clic */
+            gap: 15px;
+            align-items: center;
+        }
+
+        .choice-btn {
+            background-color: #222;
+            color: #fff;
+            border: 1px solid #555;
+            padding: 12px 25px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: inline-block;
+            width: 80%;
+            font-weight: bold;
+        }
+
+        .choice-btn:hover {
+            background-color: #8b0000;
+            border-color: red;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-box">
+        <h1>CHAPITRE 1 : Les cendres du volcan</h1>
+        <hr style="border-color: #333;">
+        
+        <p>
+            Des années après la chute de l'hélicoptère et la fin d'Albert Wesker dans le volcan, 
+            une équipe de recherche de la BSAA capte un signal d'énergie étrange provenant de la même zone en Afrique...
+        </p>
+        
+        <p>Vous incarnez un jeune agent envoyé sur place. Les ruines du volcan se dressent devant vous.</p>
+        
+        <div class="options">
+            <a href="souterrains.html" class="choice-btn">Entrer dans les galeries souterraines</a>
+            
+            <a href="exterieur.html" class="choice-btn">Explorer les débris extérieurs</a>
+        </div>
+    </div>
+
+</body>
+</html>

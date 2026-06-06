@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RE10 - Combat !</title>
+    <style>
+        body { background-color: #050505; color: #d1d1d1; font-family: 'Courier New', Courier, monospace; padding: 40px; text-align: center; }
+        .game-box { max-width: 600px; margin: 0 auto; background-color: #111; padding: 30px; border: 1px solid #444; box-shadow: 0 0 15px rgba(139, 0, 0, 0.5); }
+        h1 { color: #8b0000; }
+        
+        /* Zone d'affichage dynamique */
+        .status-bar { display: flex; justify-content: space-between; background: #222; padding: 10px; margin-bottom: 20px; border: 1px solid #555; }
+        #health { font-weight: bold; }
+        .fine { color: #00ff00; }
+        .danger { color: #ff0000; animation: blink 1s infinite; }
+        
+        .log-box { background: #000; border: 1px dashed #555; padding: 15px; margin: 20px 0; min-height: 80px; text-align: left; }
+        .action-btn { background-color: #8b0000; color: #fff; border: 1px solid red; padding: 12px 25px; cursor: pointer; font-weight: bold; font-family: inherit; margin: 5px; width: 80%; }
+        .action-btn:hover { background-color: #ff0000; }
+        .action-btn:disabled { background-color: #333; border-color: #555; cursor: not-allowed; }
+        
+        .next-link { display: none; background-color: #222; color: white; padding: 12px 25px; text-decoration: none; border: 1px solid #555; margin-top: 20px; font-weight: bold; }
+        .next-link:hover { background-color: #444; }
+
+        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="game-box">
+        <div class="status-bar">
+            <div>SANTÉ : <span id="health" class="fine">ATTENTION (OK)</span></div>
+            <div>MUNITIONS : <span id="ammo">9</span> / 9</div>
+        </div>
+
+        <h1>COMBAT SERRÉ</h1>
+        <hr style="border-color: #333;">
+        
+        <p>La créature infectée se jette sur vous ! Prenez une décision rapide.</p>
+
+        <div class="log-box" id="combat-log">
+            Le monstre bloque l'issue. Vous devez l'éliminer ou utiliser un soin si la situation devient critique.
+        </div>
+        
+        <button class="action-btn" id="btn-shoot" onclick="tirer()">💥 Tirer au pistolet</button>
+        <button class="action-btn" id="btn-heal" onclick="soigner()">🌿 Utiliser l'Herbe Verte</button>
+
+        <a href="souterrains.html" class="next-link" id="link-retry">☠️ Recommencer le combat</a>
+        <a href="laboratoire.html" class="next-link" id="link-win">🔓 S'enfoncer plus loin (Victoire)</a>
+    </div>
+
+    <script>
+        // Variables du statut du joueur
+        let vie = 2; // 2 = OK, 1 = Danger, 0 = Mort
+        let munitions = 9;
+        let herbe = 1;
+        let vieMonstre = 3; // Le monstre meurt en 3 coups réussis
+
+        function updateUI() {
+            // Mise à jour des munitions
+            document.getElementById('ammo').innerText = munitions;
+            
+            // Mise à jour de la jauge de vie
+            const healthEl = document.getElementById('health');
+            if (vie === 2) {
+                healthEl.innerText = "ATTENTION (OK)";
+                healthEl.className = "fine";
+            } else if (vie === 1) {
+                healthEl.innerText = "DANGER (CRITIQUE)";
+                healthEl.className = "danger";
+            } else {
+                healthEl.innerText = "DÉCÉDÉ";
+                healthEl.className = "danger";
+                gameOver();
+            }
+        }
+
+        function tirer() {
+            if (munitions <= 0 || vie <= 0) return;
+
+            munitions--;
+            let log = document.getElementById('combat-log');
+            
+            // Chance de toucher (70% de réussite)
+            let chance = Math.random();
+            
+            if (chance > 0.3) {
+                vieMonstre--;
+                log.innerHTML = "🎯 BOOM ! Vous touchez la cible. Le monstre recule en hurlant de douleur.";
+                if (vieMonstre <= 0) {
+                    victoire();
+                    return;
+                }
+            } else {
+                log.innerHTML = "❌ Raté ! Votre balle ricoche sur la roche volcanique.";
+            }
+
+            // Contre-attaque du monstre (50% de chance de se faire blesser après avoir tiré)
+            if (vieMonstre > 0 && Math.random() > 0.5) {
+                vie--;
+                log.innerHTML += "<br>⚠️ La créature réplique instantanément et vous griffe violemment !";
+            }
+
+            updateUI();
+        }
+
+        function soigner() {
+            if (herbe > 0 && vie < 2 && vie > 0) {
+                vie = 2;
+                herbe = 0;
+                document.getElementById('btn-heal').disabled = true;
+                document.getElementById('combat-log').innerHTML = "🌿 Vous utilisez l'herbe verte. Vos blessures se referment instantanément.";
+                updateUI();
+            }
+        }
+
+        function victoire() {
+            document.getElementById('combat-log').innerHTML = "🎉 Victoire ! La créature s'effondre dans un dernier râle. La voie est libre.";
+            document.getElementById('btn-shoot').disabled = true;
+            document.getElementById('btn-heal').disabled = true;
+            document.getElementById('link-win').style.display = "inline-block";
+        }
+
+        function gameOver() {
+            document.getElementById('combat-log').innerHTML = "☠️ GAME OVER. La créature a pris le dessus. Votre aventure s'arrête ici...";
+            document.getElementById('btn-shoot').disabled = true;
+            document.getElementById('btn-heal').disabled = true;
+            document.getElementById('link-retry').style.style.display = "inline-block";
+        }
+    </script>
+</body>
+</html>
